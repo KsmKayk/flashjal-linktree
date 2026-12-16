@@ -1,18 +1,24 @@
-/* Flash Jal — Linktree Oficial
-   Paleta: #3475BC (Azul institucional) | #174A8B (Azul profundo) | #FFFFFF | #222222
-   Tipografia: Poppins */
+/* Flash Jal — Linktree Oficial (Identidade visual fiel ao site flashjal.com.br)
+   Paleta oficial do site:
+   #020A17 / #050C16 (fundo escuro) | #0B1525 / #1B2330 (cards e bordas)
+   #1679D3 / #1165C4 (azul principal) | #41A1F8 (destaque luminoso) | #FFFFFF (texto) */
 
 :root {
-  --blue-mid: #3475BC;
-  --blue-deep: #174A8B;
-  --blue-night: #0D2F5E;
-  --white: #FFFFFF;
-  --surface-light: #F7FAFE;
-  --text-dark: #222222;
-  --text-muted: #52627A;
+  --bg: #020A17;
+  --bg-2: #050C16;
+  --panel: rgba(12, 22, 38, 0.88);
+  --panel-hover: rgba(18, 33, 56, 0.96);
+  --border: rgba(65, 161, 248, 0.16);
+  --border-strong: rgba(65, 161, 248, 0.45);
+  --blue: #1679D3;
+  --blue-deep: #1165C4;
+  --blue-glow: #41A1F8;
+  --blue-soft: rgba(22, 121, 211, 0.20);
   --whatsapp: #25D366;
-  --whatsapp-dark: #159A47;
-  --amber: #FFB21A;
+  --whatsapp-soft: rgba(37, 211, 102, 0.18);
+  --text: #FFFFFF;
+  --text-dim: #B6C4D8;
+  --text-muted: #7C8FA8;
 }
 
 *, *::before, *::after {
@@ -24,261 +30,247 @@
 html, body {
   min-height: 100%;
   overflow-x: hidden;
-  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  color: var(--text-dark);
-  background: var(--blue-night);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  color: var(--text);
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-.page {
+.lt-page {
+  position: relative;
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
-  flex-direction: column;
-  background: linear-gradient(180deg, #1E589E 0%, var(--blue-deep) 42%, var(--blue-night) 100%);
-}
-
-/* ===== TOP LIGHT HERO (Clean white canvas matching Template 1A) ===== */
-.hero {
-  position: relative;
-  background: linear-gradient(180deg, #FFFFFF 0%, #F4F8FE 100%);
-  padding: 34px 20px 22px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
+  justify-content: center;
+  padding: 46px 18px 36px;
+  background:
+    radial-gradient(ellipse 90% 45% at 50% -8%, rgba(22, 121, 211, 0.28) 0%, rgba(2, 10, 23, 0) 68%),
+    radial-gradient(ellipse 60% 35% at 85% 18%, rgba(255, 178, 26, 0.08) 0%, rgba(2, 10, 23, 0) 60%),
+    linear-gradient(180deg, #050C16 0%, #020A17 55%, #010710 100%);
   overflow: hidden;
 }
 
-/* Thin crisp top accent line */
-.hero::before {
+/* Subtle tech grid lines matching industrial high-performance aesthetic */
+.lt-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(65, 161, 248, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(65, 161, 248, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.2) 65%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.2) 65%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Top thin electric blue brand bar */
+.lt-page::after {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 5px;
-  background: linear-gradient(90deg, var(--blue-deep) 0%, var(--blue-mid) 50%, var(--blue-deep) 100%);
-}
-
-.hero-inner {
-  width: 100%;
-  max-width: 480px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  position: relative;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, var(--blue) 28%, var(--blue-glow) 50%, var(--blue) 72%, transparent 100%);
   z-index: 2;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 15px;
-  border-radius: 999px;
-  background: rgba(52, 117, 188, 0.10);
-  border: 1px solid rgba(52, 117, 188, 0.26);
-  color: var(--blue-deep);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  margin-bottom: 22px;
-}
-
-.eyebrow-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--blue-mid);
-  box-shadow: 0 0 0 3px rgba(52, 117, 188, 0.22);
-}
-
-.logo-card {
-  width: 100%;
-  max-width: 300px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 16px;
-}
-
-.brand-logo {
-  width: 100%;
-  height: auto;
-  display: block;
-  filter: drop-shadow(0 6px 16px rgba(23, 74, 139, 0.10));
-}
-
-.bio {
-  font-size: 14.5px;
-  font-weight: 500;
-  line-height: 1.5;
-  color: var(--text-muted);
-  max-width: 380px;
-}
-
-.bio strong {
-  color: var(--blue-deep);
-  font-weight: 600;
-}
-
-/* ===== 2-TONE BLUE WAVE DIVIDER ===== */
-.wave-divider {
-  position: relative;
-  width: 100%;
-  height: 78px;
-  background: #F4F8FE;
-  overflow: hidden;
-  line-height: 0;
-  margin-bottom: -2px;
-}
-
-.wave-divider svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-/* ===== DEEP BLUE ACTION ZONE WITH COMPACT F MONOGRAM TEXTURE ===== */
-.links-zone {
-  position: relative;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 20px 18px 28px;
-  background: linear-gradient(180deg, #1E589E 0%, var(--blue-deep) 48%, var(--blue-night) 100%);
-  overflow: hidden;
-}
-
-.links-zone::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2290%22%20height%3D%2290%22%20viewBox%3D%220%200%2090%2090%22%3E%3Cg%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.085%22%3E%3Cg%20transform%3D%22translate%2815%2C12%29%20scale%280.205%29%20translate%28-10%2C-10%29%22%3E%3Cpath%20d%3D%22M63.83%2081.48C63.22%2081.35%2062.66%2080.81%2062.67%2080.36C62.67%2080.01%2063.22%2078.32%2065.25%2072.42C66.13%2069.85%2067.47%2065.88%2068.24%2063.58C69.01%2061.29%2071.00%2055.40%2072.66%2050.50C74.33%2045.60%2076.29%2039.78%2077.02%2037.58C79.43%2030.37%2080.53%2027.91%2082.94%2024.38C85.68%2020.36%2089.48%2017.15%2094.09%2014.98C98.82%2012.75%20106.53%2010.97%20114.25%2010.34C116.45%2010.16%20132.97%2010.10%20133.83%2010.27C134.82%2010.47%20134.81%2010.79%20133.66%2014.18C132.51%2017.57%20132.35%2017.95%20131.87%2018.39C131.56%2018.66%20131.03%2018.69%20125.06%2018.74C118.36%2018.80%20117.82%2018.84%20113.92%2019.57C106.43%2020.95%20101.52%2023.41%2098.93%2027.06C97.61%2028.92%2097.35%2029.55%2094.99%2036.49C93.71%2040.26%2093.70%2040.30%2094.15%2040.86L94.47%2041.25L109.00%2041.33C123.28%2041.42%20123.53%2041.42%20123.78%2041.75C124.19%2042.30%20124.02%2043.14%20122.56%2047.78C122.30%2048.61%20121.98%2049.29%20121.72%2049.53L121.31%2049.92L106.11%2050.00C94.60%2050.06%2090.83%2050.13%2090.56%2050.29C90.03%2050.59%2089.70%2051.42%2087.60%2057.68C86.55%2060.84%2084.89%2065.74%2083.91%2068.58C82.94%2071.42%2081.92%2074.46%2081.66%2075.33C81.00%2077.56%2080.07%2080.12%2079.75%2080.61C79.13%2081.55%2078.87%2081.58%2071.32%2081.58C67.51%2081.59%2064.14%2081.54%2063.83%2081.48Z%22/%3E%3Cpath%20d%3D%22M10.87%20161.41C10.67%20161.26%2010.50%20161.02%2010.50%20160.86C10.50%20160.61%2011.30%20157.77%2012.12%20155.10C12.65%20153.36%2012.34%20153.43%2019.64%20153.31C27.03%20153.18%2027.91%20153.05%2031.88%20151.48C35.97%20149.86%2039.40%20147.06%2040.95%20144.08C41.70%20142.64%2041.97%20141.85%2046.53%20128.25C48.18%20123.30%2049.86%20118.35%2050.25%20117.25C50.65%20116.15%2051.31%20114.20%2051.73%20112.92C53.72%20106.81%2058.89%2091.54%2059.11%2091.12C59.63%2090.10%2059.82%2090.08%2067.96%2090.11C76.05%2090.14%2076.17%2090.15%2076.17%2091.10C76.17%2091.74%2075.45%2094.14%2074.23%2097.61C73.62%2099.34%2072.79%20101.80%2072.38%20103.08C71.97%20104.37%2071.31%20106.35%2070.91%20107.50C70.52%20108.65%2069.50%20111.65%2068.66%20114.17C67.82%20116.69%2066.76%20119.80%2066.30%20121.08C65.85%20122.37%2065.27%20124.13%2065.01%20125.00C64.75%20125.87%2064.03%20128.01%2063.42%20129.75C62.80%20131.49%2062.05%20133.75%2061.74%20134.77C59.55%20142.00%2057.28%20146.22%2052.95%20151.14C47.49%20157.34%2041.71%20160.43%2033.67%20161.43C30.74%20161.79%2011.40%20161.78%2010.87%20161.41Z%22/%3E%3Cpath%20d%3D%22M40.50%2081.11C39.86%2080.78%2039.96%2079.67%2040.86%2077.42C41.56%2075.63%2041.60%2075.58%2042.25%2075.37C43.19%2075.06%2057.90%2075.15%2058.46%2075.46C59.01%2075.78%2058.95%2076.65%2058.25%2078.58C57.50%2080.64%2057.42%2080.78%2056.84%2081.08C56.17%2081.43%2041.17%2081.46%2040.50%2081.11Z%22/%3E%3Cpath%20d%3D%22M61.28%2088.99C60.12%2088.66%2060.07%2088.05%2060.99%2085.34C62.03%2082.32%2061.61%2082.44%2070.75%2082.48C78.66%2082.52%2078.53%2082.50%2078.64%2083.73C78.69%2084.33%2077.91%2087.01%2077.39%2088.04C76.91%2088.99%2076.82%2089.00%2068.96%2089.06C64.99%2089.09%2061.54%2089.06%2061.28%2088.99Z%22/%3E%3Cpath%20d%3D%22M80.50%2096.12C80.24%2095.99%2080.06%2095.74%2080.03%2095.45C79.96%2094.81%2081.27%2090.94%2081.69%2090.56C82.01%2090.27%2082.49%2090.25%2089.77%2090.20C94.87%2090.17%2097.74%2090.22%2098.17%2090.33C99.23%2090.62%2099.22%2091.08%2098.08%2094.08C97.58%2095.42%2097.30%2095.79%2096.55%2096.11C95.80%2096.42%2081.13%2096.44%2080.50%2096.12Z%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2860%2C57%29%20scale%280.205%29%20translate%28-10%2C-10%29%22%3E%3Cpath%20d%3D%22M63.83%2081.48C63.22%2081.35%2062.66%2080.81%2062.67%2080.36C62.67%2080.01%2063.22%2078.32%2065.25%2072.42C66.13%2069.85%2067.47%2065.88%2068.24%2063.58C69.01%2061.29%2071.00%2055.40%2072.66%2050.50C74.33%2045.60%2076.29%2039.78%2077.02%2037.58C79.43%2030.37%2080.53%2027.91%2082.94%2024.38C85.68%2020.36%2089.48%2017.15%2094.09%2014.98C98.82%2012.75%20106.53%2010.97%20114.25%2010.34C116.45%2010.16%20132.97%2010.10%20133.83%2010.27C134.82%2010.47%20134.81%2010.79%20133.66%2014.18C132.51%2017.57%20132.35%2017.95%20131.87%2018.39C131.56%2018.66%20131.03%2018.69%20125.06%2018.74C118.36%2018.80%20117.82%2018.84%20113.92%2019.57C106.43%2020.95%20101.52%2023.41%2098.93%2027.06C97.61%2028.92%2097.35%2029.55%2094.99%2036.49C93.71%2040.26%2093.70%2040.30%2094.15%2040.86L94.47%2041.25L109.00%2041.33C123.28%2041.42%20123.53%2041.42%20123.78%2041.75C124.19%2042.30%20124.02%2043.14%20122.56%2047.78C122.30%2048.61%20121.98%2049.29%20121.72%2049.53L121.31%2049.92L106.11%2050.00C94.60%2050.06%2090.83%2050.13%2090.56%2050.29C90.03%2050.59%2089.70%2051.42%2087.60%2057.68C86.55%2060.84%2084.89%2065.74%2083.91%2068.58C82.94%2071.42%2081.92%2074.46%2081.66%2075.33C81.00%2077.56%2080.07%2080.12%2079.75%2080.61C79.13%2081.55%2078.87%2081.58%2071.32%2081.58C67.51%2081.59%2064.14%2081.54%2063.83%2081.48Z%22/%3E%3Cpath%20d%3D%22M10.87%20161.41C10.67%20161.26%2010.50%20161.02%2010.50%20160.86C10.50%20160.61%2011.30%20157.77%2012.12%20155.10C12.65%20153.36%2012.34%20153.43%2019.64%20153.31C27.03%20153.18%2027.91%20153.05%2031.88%20151.48C35.97%20149.86%2039.40%20147.06%2040.95%20144.08C41.70%20142.64%2041.97%20141.85%2046.53%20128.25C48.18%20123.30%2049.86%20118.35%2050.25%20117.25C50.65%20116.15%2051.31%20114.20%2051.73%20112.92C53.72%20106.81%2058.89%2091.54%2059.11%2091.12C59.63%2090.10%2059.82%2090.08%2067.96%2090.11C76.05%2090.14%2076.17%2090.15%2076.17%2091.10C76.17%2091.74%2075.45%2094.14%2074.23%2097.61C73.62%2099.34%2072.79%20101.80%2072.38%20103.08C71.97%20104.37%2071.31%20106.35%2070.91%20107.50C70.52%20108.65%2069.50%20111.65%2068.66%20114.17C67.82%20116.69%2066.76%20119.80%2066.30%20121.08C65.85%20122.37%2065.27%20124.13%2065.01%20125.00C64.75%20125.87%2064.03%20128.01%2063.42%20129.75C62.80%20131.49%2062.05%20133.75%2061.74%20134.77C59.55%20142.00%2057.28%20146.22%2052.95%20151.14C47.49%20157.34%2041.71%20160.43%2033.67%20161.43C30.74%20161.79%2011.40%20161.78%2010.87%20161.41Z%22/%3E%3Cpath%20d%3D%22M40.50%2081.11C39.86%2080.78%2039.96%2079.67%2040.86%2077.42C41.56%2075.63%2041.60%2075.58%2042.25%2075.37C43.19%2075.06%2057.90%2075.15%2058.46%2075.46C59.01%2075.78%2058.95%2076.65%2058.25%2078.58C57.50%2080.64%2057.42%2080.78%2056.84%2081.08C56.17%2081.43%2041.17%2081.46%2040.50%2081.11Z%22/%3E%3Cpath%20d%3D%22M61.28%2088.99C60.12%2088.66%2060.07%2088.05%2060.99%2085.34C62.03%2082.32%2061.61%2082.44%2070.75%2082.48C78.66%2082.52%2078.53%2082.50%2078.64%2083.73C78.69%2084.33%2077.91%2087.01%2077.39%2088.04C76.91%2088.99%2076.82%2089.00%2068.96%2089.06C64.99%2089.09%2061.54%2089.06%2061.28%2088.99Z%22/%3E%3Cpath%20d%3D%22M80.50%2096.12C80.24%2095.99%2080.06%2095.74%2080.03%2095.45C79.96%2094.81%2081.27%2090.94%2081.69%2090.56C82.01%2090.27%2082.49%2090.25%2089.77%2090.20C94.87%2090.17%2097.74%2090.22%2098.17%2090.33C99.23%2090.62%2099.22%2091.08%2098.08%2094.08C97.58%2095.42%2097.30%2095.79%2096.55%2096.11C95.80%2096.42%2081.13%2096.44%2080.50%2096.12Z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  background-size: 90px 90px;
-  pointer-events: none;
-  z-index: 0;
 }
 
 .lt-wrap {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 480px;
+  max-width: 500px;
   display: flex;
   flex-direction: column;
-  flex: 1;
 }
 
-.section-label {
+/* ===== HEADER (Direct echo of flashjal.com.br Hero) ===== */
+.lt-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  margin-bottom: 16px;
+  margin-bottom: 30px;
 }
 
+.logo-wrap {
+  width: 100%;
+  max-width: 248px;
+  margin-bottom: 18px;
+}
+
+.brand-logo {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 24px rgba(22, 121, 211, 0.32));
+}
+
+.lt-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--blue-glow);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-bottom: 8px;
+}
+
+.lt-title {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.lt-title-accent {
+  display: inline-block;
+  position: relative;
+  color: var(--blue-glow);
+  padding-bottom: 6px;
+}
+
+.lt-title-accent svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 7px;
+  pointer-events: none;
+}
+
+.lt-bio {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.52;
+  color: var(--text-dim);
+  max-width: 400px;
+}
+
+/* ===== LINKS LIST (Kayk-style crisp cards in flashjal.com.br dark palette) ===== */
 .lt-links {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 13px;
 }
 
 .lt-links li {
   opacity: 0;
-  animation: lt-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: lt-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .lt-link {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 15px;
-  padding: 15px 18px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.97);
-  border: 1.5px solid rgba(255, 255, 255, 0.85);
-  color: var(--text-dark);
+  gap: 14px;
+  padding: 15px 17px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
   text-decoration: none;
-  box-shadow: 0 12px 28px rgba(5, 20, 48, 0.26);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
-  overflow: hidden;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Left vertical accent strip */
-.lt-link::before {
+/* Featured primary link (Site Oficial Flash Jal) — mirrors the site's #1679D3 primary CTA glow */
+.lt-link.is-featured {
+  background: linear-gradient(135deg, rgba(22, 121, 211, 0.24) 0%, rgba(11, 22, 40, 0.94) 68%);
+  border-color: rgba(65, 161, 248, 0.44);
+  box-shadow: 0 10px 30px rgba(22, 121, 211, 0.18);
+}
+
+/* Signature corner-bracket hover accent (inspired by ksmkayk.com.br/linktree) */
+.lt-link::before,
+.lt-link::after {
   content: '';
   position: absolute;
-  left: 0;
-  top: 12px;
-  bottom: 12px;
-  width: 4px;
-  border-radius: 0 4px 4px 0;
-  background: var(--blue-mid);
-  opacity: 0.85;
-  transition: all 0.22s ease;
+  width: 11px;
+  height: 11px;
+  border-color: var(--blue-glow);
+  border-style: solid;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
 }
 
-.lt-link.accent-whatsapp::before {
-  background: var(--whatsapp);
+.lt-link::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 14px;
+}
+
+.lt-link::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 14px;
+}
+
+.lt-link.accent-whatsapp::before,
+.lt-link.accent-whatsapp::after {
+  border-color: var(--whatsapp);
 }
 
 .lt-link:hover,
 .lt-link:focus-visible {
-  transform: translateY(-3px);
-  background: #FFFFFF;
-  border-color: #FFFFFF;
-  box-shadow: 0 18px 38px rgba(4, 18, 44, 0.38), 0 0 0 3px rgba(133, 193, 255, 0.35);
+  border-color: var(--blue-glow);
+  background: var(--panel-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(22, 121, 211, 0.26);
   outline: none;
 }
 
 .lt-link.accent-whatsapp:hover,
 .lt-link.accent-whatsapp:focus-visible {
-  box-shadow: 0 18px 38px rgba(4, 18, 44, 0.38), 0 0 0 3px rgba(37, 211, 102, 0.34);
+  border-color: rgba(37, 211, 102, 0.65);
+  box-shadow: 0 12px 30px rgba(37, 211, 102, 0.18);
 }
 
-.lt-link:hover::before {
-  top: 0;
-  bottom: 0;
-  border-radius: 0;
+.lt-link:hover::before,
+.lt-link:hover::after,
+.lt-link:focus-visible::before,
+.lt-link:focus-visible::after {
+  opacity: 1;
 }
 
 .lt-link:active {
-  transform: translateY(-1px) scale(0.99);
+  transform: translateY(0) scale(0.99);
 }
 
 .lt-icon {
   flex-shrink: 0;
   width: 48px;
   height: 48px;
-  border-radius: 14px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.22s ease;
-}
-
-.lt-icon-whatsapp {
-  background: linear-gradient(135deg, #25D366 0%, #16A34A 100%);
-  color: #FFFFFF;
-  box-shadow: 0 8px 18px rgba(22, 163, 74, 0.30);
+  transition: transform 0.2s ease;
 }
 
 .lt-icon-brand {
-  background: linear-gradient(135deg, var(--blue-mid) 0%, var(--blue-deep) 100%);
-  color: #FFFFFF;
-  box-shadow: 0 8px 18px rgba(23, 74, 139, 0.30);
+  background: linear-gradient(135deg, #1679D3 0%, #0D4B94 100%);
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  box-shadow: 0 6px 18px rgba(22, 121, 211, 0.36);
+}
+
+.lt-icon-whatsapp {
+  background: rgba(37, 211, 102, 0.13);
+  border: 1px solid rgba(37, 211, 102, 0.34);
+  color: var(--whatsapp);
 }
 
 .lt-link:hover .lt-icon {
-  transform: scale(1.06);
+  transform: scale(1.05);
 }
 
 .lt-text {
@@ -286,85 +278,104 @@ html, body {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-}
-
-.lt-top-line {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  gap: 3px;
 }
 
 .lt-label {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 15.5px;
   line-height: 1.25;
-  color: var(--blue-deep);
+  color: var(--text);
 }
 
 .lt-desc {
   font-size: 12.5px;
-  font-weight: 500;
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+.lt-link.is-featured .lt-desc {
+  color: #9BC4EB;
+}
+
 .lt-arrow {
   flex-shrink: 0;
   width: 34px;
   height: 34px;
-  border-radius: 50%;
-  background: rgba(52, 117, 188, 0.10);
-  color: var(--blue-deep);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease;
+  transition: all 0.2s ease;
 }
 
-.lt-link.accent-whatsapp .lt-arrow {
-  background: rgba(37, 211, 102, 0.12);
-  color: var(--whatsapp-dark);
+.lt-link.is-featured .lt-arrow {
+  background: var(--blue);
+  border-color: var(--blue-glow);
+  color: #FFFFFF;
 }
 
 .lt-link:hover .lt-arrow {
-  background: var(--blue-deep);
   color: #FFFFFF;
+  background: var(--blue);
+  border-color: var(--blue-glow);
   transform: translate(2px, -2px);
 }
 
 .lt-link.accent-whatsapp:hover .lt-arrow {
-  background: var(--whatsapp-dark);
-  color: #FFFFFF;
+  background: var(--whatsapp);
+  border-color: var(--whatsapp);
+  color: #03150A;
 }
 
-/* ===== TRUST BADGES ROW ===== */
-.trust-strip {
-  margin-top: 24px;
+/* ===== PILLARS BAR (Mirrors flashjal.com.br dark icon bar right below hero) ===== */
+.pillars {
+  margin-top: 26px;
+  padding: 14px 12px;
+  border-radius: 14px;
+  background: rgba(8, 17, 32, 0.78);
+  border: 1px solid rgba(65, 161, 248, 0.14);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.pillar {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
+  text-align: center;
+  gap: 6px;
 }
 
-.trust-chip {
-  padding: 6px 13px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.10);
-  border: 1px solid rgba(255, 255, 255, 0.20);
-  color: rgba(255, 255, 255, 0.90);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
+.pillar svg {
+  color: var(--blue-glow);
+}
+
+.pillar strong {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.pillar span {
+  font-size: 9.5px;
+  color: var(--text-muted);
+  line-height: 1.15;
 }
 
 /* ===== FOOTER ===== */
 .lt-footer {
   margin-top: auto;
-  padding-top: 24px;
+  padding-top: 28px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -372,51 +383,46 @@ html, body {
   text-align: center;
 }
 
-.footer-logo {
-  width: 138px;
-  height: auto;
-  color: rgba(255, 255, 255, 0.88);
-}
-
 .footer-ig {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  color: rgba(255, 255, 255, 0.78);
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: var(--text-dim);
   text-decoration: none;
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  transition: color 0.2s ease;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.2s ease;
 }
 
 .footer-ig:hover {
   color: #FFFFFF;
+  border-color: var(--blue-glow);
+  background: rgba(22, 121, 211, 0.14);
 }
 
 .footer-copy {
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.54);
+  color: var(--text-muted);
 }
 
 @keyframes lt-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (max-width: 420px) {
-  .hero { padding: 32px 16px 20px; }
-  .logo-card { max-width: 260px; }
+  .lt-page { padding: 34px 14px 28px; }
+  .logo-wrap { max-width: 220px; }
+  .lt-title { font-size: 21px; }
   .lt-link { padding: 14px 14px; gap: 12px; }
-  .lt-icon { width: 44px; height: 44px; border-radius: 12px; }
+  .lt-icon { width: 44px; height: 44px; }
   .lt-label { font-size: 14.5px; }
   .lt-desc { font-size: 12px; }
+  .pillars { grid-template-columns: repeat(2, 1fr); gap: 12px 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
