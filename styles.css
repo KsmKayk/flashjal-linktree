@@ -43,7 +43,8 @@ html, body {
   min-height: 100dvh;
   display: flex;
   justify-content: center;
-  padding: 46px 18px 36px;
+  align-items: center;
+  padding: 48px 18px 36px;
   background:
     radial-gradient(ellipse 90% 45% at 50% -8%, rgba(22, 121, 211, 0.28) 0%, rgba(2, 10, 23, 0) 68%),
     radial-gradient(ellipse 60% 35% at 85% 18%, rgba(255, 178, 26, 0.08) 0%, rgba(2, 10, 23, 0) 60%),
@@ -87,19 +88,31 @@ html, body {
   flex-direction: column;
 }
 
-/* ===== HEADER (Direct echo of flashjal.com.br Hero) ===== */
+/* ===== HEADER (Minimal & Direct) ===== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .lt-header {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 34px;
 }
 
 .logo-wrap {
   width: 100%;
-  max-width: 248px;
-  margin-bottom: 18px;
+  max-width: 260px;
+  margin-bottom: 16px;
 }
 
 .brand-logo {
@@ -110,45 +123,11 @@ html, body {
 }
 
 .lt-kicker {
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--blue-glow);
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  margin-bottom: 8px;
-}
-
-.lt-title {
-  font-size: 24px;
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  color: var(--text);
-}
-
-.lt-title-accent {
-  display: inline-block;
-  position: relative;
-  color: var(--blue-glow);
-  padding-bottom: 6px;
-}
-
-.lt-title-accent svg {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 7px;
-  pointer-events: none;
-}
-
-.lt-bio {
-  margin-top: 12px;
-  font-size: 14px;
-  line-height: 1.52;
-  color: var(--text-dim);
-  max-width: 400px;
 }
 
 /* ===== LINKS LIST (Kayk-style crisp cards in flashjal.com.br dark palette) ===== */
@@ -180,14 +159,7 @@ html, body {
   transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Featured primary link (Site Oficial Flash Jal) — mirrors the site's #1679D3 primary CTA glow */
-.lt-link.is-featured {
-  background: linear-gradient(135deg, rgba(22, 121, 211, 0.24) 0%, rgba(11, 22, 40, 0.94) 68%);
-  border-color: rgba(65, 161, 248, 0.44);
-  box-shadow: 0 10px 30px rgba(22, 121, 211, 0.18);
-}
-
-/* Signature corner-bracket hover accent (inspired by ksmkayk.com.br/linktree) */
+/* Signature corner-bracket hover/active accent (inspired by ksmkayk.com.br/linktree) */
 .lt-link::before,
 .lt-link::after {
   content: '';
@@ -220,30 +192,90 @@ html, body {
   border-color: var(--whatsapp);
 }
 
-.lt-link:hover,
-.lt-link:focus-visible {
+@media (hover: hover) {
+  .lt-link:hover {
+    border-color: var(--blue-glow);
+    background: var(--panel-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(22, 121, 211, 0.26);
+  }
+
+  .lt-link.accent-whatsapp:hover {
+    border-color: rgba(37, 211, 102, 0.65);
+    box-shadow: 0 12px 30px rgba(37, 211, 102, 0.18);
+  }
+
+  .lt-link:hover::before,
+  .lt-link:hover::after {
+    opacity: 1;
+  }
+
+  .lt-link:hover .lt-icon {
+    transform: scale(1.05);
+  }
+
+  .lt-link.accent-brand:hover .lt-icon-brand {
+    background: linear-gradient(135deg, #1679D3 0%, #0D4B94 100%);
+    border-color: rgba(125, 211, 252, 0.45);
+  }
+
+  .lt-link:hover .lt-arrow {
+    color: #FFFFFF;
+    background: var(--blue);
+    border-color: var(--blue-glow);
+    transform: translate(2px, -2px);
+  }
+
+  .lt-link.accent-whatsapp:hover .lt-arrow {
+    background: var(--whatsapp);
+    border-color: var(--whatsapp);
+    color: #03150A;
+  }
+}
+
+.lt-link:focus-visible,
+.lt-link:active {
   border-color: var(--blue-glow);
   background: var(--panel-hover);
-  transform: translateY(-2px);
   box-shadow: 0 12px 30px rgba(22, 121, 211, 0.26);
   outline: none;
 }
 
-.lt-link.accent-whatsapp:hover,
-.lt-link.accent-whatsapp:focus-visible {
+.lt-link.accent-whatsapp:focus-visible,
+.lt-link.accent-whatsapp:active {
   border-color: rgba(37, 211, 102, 0.65);
   box-shadow: 0 12px 30px rgba(37, 211, 102, 0.18);
 }
 
-.lt-link:hover::before,
-.lt-link:hover::after,
 .lt-link:focus-visible::before,
-.lt-link:focus-visible::after {
+.lt-link:focus-visible::after,
+.lt-link:active::before,
+.lt-link:active::after {
   opacity: 1;
 }
 
 .lt-link:active {
-  transform: translateY(0) scale(0.99);
+  transform: scale(0.99);
+}
+
+.lt-link:focus-visible .lt-arrow,
+.lt-link:active .lt-arrow {
+  color: #FFFFFF;
+  background: var(--blue);
+  border-color: var(--blue-glow);
+}
+
+.lt-link.accent-whatsapp:focus-visible .lt-arrow,
+.lt-link.accent-whatsapp:active .lt-arrow {
+  background: var(--whatsapp);
+  border-color: var(--whatsapp);
+  color: #03150A;
+}
+
+.lt-link.accent-brand:focus-visible .lt-icon-brand,
+.lt-link.accent-brand:active .lt-icon-brand {
+  background: linear-gradient(135deg, #1679D3 0%, #0D4B94 100%);
+  border-color: rgba(125, 211, 252, 0.45);
 }
 
 .lt-icon {
@@ -254,23 +286,18 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
 .lt-icon-brand {
-  background: linear-gradient(135deg, #1679D3 0%, #0D4B94 100%);
-  border: 1px solid rgba(125, 211, 252, 0.35);
-  box-shadow: 0 6px 18px rgba(22, 121, 211, 0.36);
+  background: rgba(22, 121, 211, 0.14);
+  border: 1px solid rgba(65, 161, 248, 0.34);
 }
 
 .lt-icon-whatsapp {
   background: rgba(37, 211, 102, 0.13);
   border: 1px solid rgba(37, 211, 102, 0.34);
   color: var(--whatsapp);
-}
-
-.lt-link:hover .lt-icon {
-  transform: scale(1.05);
 }
 
 .lt-text {
@@ -296,10 +323,6 @@ html, body {
   text-overflow: ellipsis;
 }
 
-.lt-link.is-featured .lt-desc {
-  color: #9BC4EB;
-}
-
 .lt-arrow {
   flex-shrink: 0;
   width: 34px;
@@ -314,68 +337,9 @@ html, body {
   transition: all 0.2s ease;
 }
 
-.lt-link.is-featured .lt-arrow {
-  background: var(--blue);
-  border-color: var(--blue-glow);
-  color: #FFFFFF;
-}
-
-.lt-link:hover .lt-arrow {
-  color: #FFFFFF;
-  background: var(--blue);
-  border-color: var(--blue-glow);
-  transform: translate(2px, -2px);
-}
-
-.lt-link.accent-whatsapp:hover .lt-arrow {
-  background: var(--whatsapp);
-  border-color: var(--whatsapp);
-  color: #03150A;
-}
-
-/* ===== PILLARS BAR (Mirrors flashjal.com.br dark icon bar right below hero) ===== */
-.pillars {
-  margin-top: 26px;
-  padding: 14px 12px;
-  border-radius: 14px;
-  background: rgba(8, 17, 32, 0.78);
-  border: 1px solid rgba(65, 161, 248, 0.14);
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-}
-
-.pillar {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 6px;
-}
-
-.pillar svg {
-  color: var(--blue-glow);
-}
-
-.pillar strong {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text);
-  line-height: 1.2;
-}
-
-.pillar span {
-  font-size: 9.5px;
-  color: var(--text-muted);
-  line-height: 1.15;
-}
-
 /* ===== FOOTER ===== */
 .lt-footer {
-  margin-top: auto;
-  padding-top: 28px;
+  margin-top: 38px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -414,15 +378,20 @@ html, body {
   to { opacity: 1; transform: translateY(0); }
 }
 
+@media (max-width: 520px) {
+  .lt-desc-extra {
+    display: none;
+  }
+}
+
 @media (max-width: 420px) {
-  .lt-page { padding: 34px 14px 28px; }
-  .logo-wrap { max-width: 220px; }
-  .lt-title { font-size: 21px; }
+  .lt-page { padding: 36px 14px 28px; }
+  .logo-wrap { max-width: 224px; }
+  .lt-header { margin-bottom: 28px; }
   .lt-link { padding: 14px 14px; gap: 12px; }
   .lt-icon { width: 44px; height: 44px; }
   .lt-label { font-size: 14.5px; }
-  .lt-desc { font-size: 12px; }
-  .pillars { grid-template-columns: repeat(2, 1fr); gap: 12px 8px; }
+  .lt-desc { font-size: 12.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
